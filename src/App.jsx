@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import Header from "./components/Header";
-import Footer from "./components/Footer";
 import StudentSummary from "./components/StudentSummary";
+import StudentFilters from "./components/StudentFilters";
+import StudentForm from "./components/StudentForm";
 import StudentList from "./components/StudentList";
 import StudentDetails from "./components/StudentDetails";
-import StudentForm from "./components/StudentForm";
-import StudentFilters from "./components/StudentFilters";
 import initialStudents from "./data/initialStudents";
 import { filterStudents } from "./utils/studentFilters";
+import "./App.css";
 
 const STORAGE_KEY = "lab7.students";
 
@@ -27,7 +27,6 @@ function loadStudents() {
 
 export default function App() {
   const [students, setStudents] = useState(loadStudents);
-
   const [selectedId, setSelectedId] = useState(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -40,7 +39,7 @@ export default function App() {
   }, [students]);
 
   useEffect(() => {
-    document.title = `Studenci (${students.length})`;
+    document.title = `Panel studentów (${students.length})`;
   }, [students.length]);
 
   function addStudent(data) {
@@ -87,8 +86,12 @@ export default function App() {
   const availableFields = [...new Set(students.map((s) => s.fieldOfStudy))];
 
   return (
-    <>
-      <Header title="Panel studentów" />
+    <div className="app-container">
+      <Header
+        title="Panel studentów"
+        subtitle="Aplikacja React"
+      />
+
       <main>
         <StudentSummary
           total={students.length}
@@ -96,9 +99,13 @@ export default function App() {
           filtered={visibleStudents.length}
         />
 
-        <div style={{ display: "flex", gap: "10px", marginBottom: "16px" }}>
-          <button type="button" onClick={() => setIsFormOpen((open) => !open)}>
-            {isFormOpen ? "Ukryj formularz" : "Dodaj nowego studenta"}
+        <div className="toolbar">
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => setIsFormOpen((open) => !open)}
+          >
+            {isFormOpen ? "Ukryj formularz" : "+ Dodaj studenta"}
           </button>
           <button type="button" onClick={resetStudents}>
             Przywróć dane przykładowe
@@ -121,21 +128,22 @@ export default function App() {
           availableFields={availableFields}
         />
 
-        <StudentDetails
-          student={selectedStudent}
-          onClose={() => setSelectedId(null)}
-        />
+        <div className="content-grid">
+          <StudentList
+            students={visibleStudents}
+            totalCount={students.length}
+            selectedId={selectedId}
+            onSelect={setSelectedId}
+            onDelete={deleteStudent}
+            onToggleActive={toggleActive}
+          />
 
-        <StudentList
-          students={visibleStudents}
-          totalCount={students.length}
-          selectedId={selectedId}
-          onSelect={setSelectedId}
-          onDelete={deleteStudent}
-          onToggleActive={toggleActive}
-        />
+          <StudentDetails
+            student={selectedStudent}
+            onClose={() => setSelectedId(null)}
+          />
+        </div>
       </main>
-      <Footer />
-    </>
+    </div>
   );
 }

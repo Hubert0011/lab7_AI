@@ -1,32 +1,43 @@
 export default function StudentDetails({ student, onClose }) {
   if (!student) {
     return (
-      <aside style={{ padding: "12px", border: "1px dashed #aaa", marginBottom: "16px" }}>
-        <p>Wybierz studenta z listy, aby zobaczyć jego szczegóły.</p>
+      <aside className="details-panel empty">
+        <p>Wybierz studenta z listy, aby wyświetlić szczegółowe informacje.</p>
       </aside>
     );
   }
 
   return (
-    <aside
-      aria-label="Szczegóły studenta"
-      style={{
-        padding: "16px",
-        border: "1px solid #2563eb",
-        borderRadius: "6px",
-        marginBottom: "16px"
-      }}
-    >
-      <h2>Szczegóły: {student.fullName}</h2>
-      <p><strong>ID:</strong> {student.id}</p>
-      <p><strong>E-mail:</strong> {student.email}</p>
-      <p><strong>Miasto:</strong> {student.city}</p>
-      <p><strong>Kierunek:</strong> {student.fieldOfStudy}</p>
-      <p><strong>Rok studiów:</strong> {student.year}</p>
-      <p><strong>Status:</strong> {student.active ? "Aktywny" : "Nieaktywny"}</p>
-      <p><strong>Data utworzenia:</strong> {new Date(student.createdAt).toLocaleString("pl-PL")}</p>
+    <aside className="details-panel" aria-label="Szczegóły studenta">
+      <h2>Szczegóły studenta</h2>
+      <dl className="details-list">
+        <dt>ID</dt>
+        <dd>{student.id}</dd>
+
+        <dt>Imię i nazwisko</dt>
+        <dd>{student.fullName}</dd>
+
+        <dt>E-mail</dt>
+        <dd>{student.email}</dd>
+
+        <dt>Miasto</dt>
+        <dd>{student.city}</dd>
+
+        <dt>Kierunek</dt>
+        <dd>{student.fieldOfStudy}</dd>
+
+        <dt>Rok studiów</dt>
+        <dd>{student.year}</dd>
+
+        <dt>Status</dt>
+        <dd>{student.active ? "Aktywny" : "Nieaktywny"}</dd>
+
+        <dt>Data utworzenia</dt>
+        <dd>{new Date(student.createdAt).toLocaleString("pl-PL")}</dd>
+      </dl>
+
       <button type="button" onClick={onClose}>
-        Zamknij podgląd
+        Zamknij szczegóły
       </button>
     </aside>
   );

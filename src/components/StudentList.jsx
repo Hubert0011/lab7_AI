@@ -9,15 +9,15 @@ export default function StudentList({
   onToggleActive
 }) {
   if (totalCount === 0) {
-    return <p>Brak studentów.</p>;
+    return <p className="empty-state">Brak studentów.</p>;
   }
 
   if (students.length === 0) {
-    return <p>Brak wyników wyszukiwania.</p>;
+    return <p className="empty-state">Brak wyników wyszukiwania.</p>;
   }
 
   return (
-    <section>
+    <section className="student-list" aria-label="Lista studentów">
       {students.map((student) => (
         <StudentCard
           key={student.id}

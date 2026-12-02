@@ -43,8 +43,10 @@ export default function StudentForm({ onAdd, existingEmails = [] }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
-      <div>
+    <form className="student-form" onSubmit={handleSubmit} noValidate>
+      <h2>Nowy student</h2>
+
+      <div className="form-group">
         <label htmlFor="fullName">Imię i nazwisko</label>
         <input
           id="fullName"
@@ -52,10 +54,10 @@ export default function StudentForm({ onAdd, existingEmails = [] }) {
           value={form.fullName}
           onChange={handleChange}
         />
-        {errors.fullName && <p role="alert">{errors.fullName}</p>}
+        {errors.fullName && <p className="error-msg" role="alert">{errors.fullName}</p>}
       </div>
 
-      <div>
+      <div className="form-group">
         <label htmlFor="email">E-mail</label>
         <input
           id="email"
@@ -64,10 +66,10 @@ export default function StudentForm({ onAdd, existingEmails = [] }) {
           value={form.email}
           onChange={handleChange}
         />
-        {errors.email && <p role="alert">{errors.email}</p>}
+        {errors.email && <p className="error-msg" role="alert">{errors.email}</p>}
       </div>
 
-      <div>
+      <div className="form-group">
         <label htmlFor="city">Miasto</label>
         <input
           id="city"
@@ -75,10 +77,10 @@ export default function StudentForm({ onAdd, existingEmails = [] }) {
           value={form.city}
           onChange={handleChange}
         />
-        {errors.city && <p role="alert">{errors.city}</p>}
+        {errors.city && <p className="error-msg" role="alert">{errors.city}</p>}
       </div>
 
-      <div>
+      <div className="form-group">
         <label htmlFor="fieldOfStudy">Kierunek</label>
         <input
           id="fieldOfStudy"
@@ -86,11 +88,11 @@ export default function StudentForm({ onAdd, existingEmails = [] }) {
           value={form.fieldOfStudy}
           onChange={handleChange}
         />
-        {errors.fieldOfStudy && <p role="alert">{errors.fieldOfStudy}</p>}
+        {errors.fieldOfStudy && <p className="error-msg" role="alert">{errors.fieldOfStudy}</p>}
       </div>
 
-      <div>
-        <label htmlFor="year">Rok</label>
+      <div className="form-group">
+        <label htmlFor="year">Rok studiów</label>
         <input
           id="year"
           name="year"
@@ -100,10 +102,10 @@ export default function StudentForm({ onAdd, existingEmails = [] }) {
           value={form.year}
           onChange={handleChange}
         />
-        {errors.year && <p role="alert">{errors.year}</p>}
+        {errors.year && <p className="error-msg" role="alert">{errors.year}</p>}
       </div>
 
-      <button type="submit" disabled={!form.fullName.trim()}>
+      <button type="submit" className="btn-primary" disabled={!form.fullName.trim()}>
         Dodaj studenta
       </button>
     </form>

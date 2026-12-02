@@ -1,4 +1,7 @@
-export function filterStudents(students, { searchQuery = "", fieldOfStudy = "", sort = "fullName", order = "asc" } = {}) {
+export function filterStudents(
+  students,
+  { searchQuery = "", fieldOfStudy = "", sort = "fullName", order = "asc" } = {}
+) {
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const normalizedField = fieldOfStudy.trim().toLowerCase();
 
