@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import StudentSummary from "./components/StudentSummary";
@@ -9,8 +9,24 @@ import StudentFilters from "./components/StudentFilters";
 import initialStudents from "./data/initialStudents";
 import { filterStudents } from "./utils/studentFilters";
 
+const STORAGE_KEY = "lab7.students";
+
+function loadStudents() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      return initialStudents;
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : initialStudents;
+  } catch (error) {
+    console.error("Nie udało się odczytać danych:", error);
+    return initialStudents;
+  }
+}
+
 export default function App() {
-  const [students, setStudents] = useState(initialStudents);
+  const [students, setStudents] = useState(loadStudents);
 
   const [selectedId, setSelectedId] = useState(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -18,6 +34,14 @@ export default function App() {
   const [fieldOfStudy, setFieldOfStudy] = useState("");
   const [sort, setSort] = useState("fullName");
   const [order, setOrder] = useState("asc");
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+  }, [students]);
+
+  useEffect(() => {
+    document.title = `Studenci (${students.length})`;
+  }, [students.length]);
 
   function addStudent(data) {
     setStudents((current) => [
@@ -45,6 +69,11 @@ export default function App() {
     );
   }
 
+  function resetStudents() {
+    setStudents(initialStudents);
+    setSelectedId(null);
+  }
+
   const visibleStudents = filterStudents(students, {
     searchQuery,
     fieldOfStudy,
@@ -67,9 +96,12 @@ export default function App() {
           filtered={visibleStudents.length}
         />
 
-        <div>
+        <div style={{ display: "flex", gap: "10px", marginBottom: "16px" }}>
           <button type="button" onClick={() => setIsFormOpen((open) => !open)}>
             {isFormOpen ? "Ukryj formularz" : "Dodaj nowego studenta"}
+          </button>
+          <button type="button" onClick={resetStudents}>
+            Przywróć dane przykładowe
           </button>
         </div>
 
